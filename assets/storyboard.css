@@ -1,0 +1,108 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  color: #eeede9;
+  background: #15191b;
+  --surface: #22282a;
+  --line: #3a4446;
+  --subtle: #bdc7c5;
+  --accent: #b8d9b8;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.shell {
+  width: min(100% - 2rem, 86rem);
+  margin: 0 auto;
+  padding-bottom: 3rem;
+}
+
+.masthead {
+  padding: clamp(2rem, 7vw, 5rem) 0 1.5rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.5rem;
+}
+
+.masthead h1 {
+  margin: 0.35rem 0 0.6rem;
+  font-family: Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.6rem, 7vw, 5.2rem);
+  line-height: 1.08;
+}
+
+.masthead p, .frame p {
+  margin: 0;
+  color: var(--subtle);
+  line-height: 1.55;
+}
+
+.back { color: var(--accent); }
+.project-grid, .frames {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1.25rem;
+}
+
+.project-card, .frame {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.project-card {
+  max-width: 44rem;
+  text-decoration: none;
+}
+
+.project-card:hover { border-color: var(--accent); }
+.project-card img, .frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #111517;
+}
+
+.project-card-body, .frame-copy {
+  padding: 1rem 1.15rem 1.15rem;
+}
+
+.project-card-body h2, .frame h2 {
+  margin: 0 0 0.4rem;
+}
+
+.project-card-body span { color: var(--accent); }
+.frame h2 { font-size: 1.1rem; }
+.frame > a { display: block; }
+.frame > a:hover img { opacity: 0.88; }
+.frame:target { border-color: var(--accent); }
+
+.shot-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.3rem;
+}
+
+.shot-nav a {
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+  padding: 0.25rem 0.55rem;
+  text-decoration: none;
+}
+
+.shot-nav a:hover { border-color: var(--accent); }
+.frame details { margin-top: 0.8rem; }
+.frame details p { margin-top: 0.65rem; }
+.frame summary { cursor: pointer; color: var(--accent); }
